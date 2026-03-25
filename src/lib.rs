@@ -281,7 +281,7 @@ cfg_if! {
             // that precede the version (3.17) in which `getrandom(2)` was added:
             // https://doc.rust-lang.org/stable/rustc/platform-support.html
             all(
-                target_os = "linux",
+                any(target_os = "linux", target_os = "runixos"),
                 any(
                     target_arch = "aarch64",
                     target_arch = "arm",
@@ -302,7 +302,7 @@ cfg_if! {
         mod use_file;
         mod lazy;
         #[path = "linux_android_with_fallback.rs"] mod imp;
-    } else if #[cfg(any(target_os = "android", target_os = "linux"))] {
+    } else if #[cfg(any(target_os = "android", any(target_os = "linux", target_os = "runixos")))] {
         mod util_libc;
         #[path = "linux_android.rs"] mod imp;
     } else if #[cfg(target_os = "solaris")] {

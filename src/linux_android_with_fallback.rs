@@ -23,7 +23,7 @@ fn is_getrandom_available() -> bool {
             // The fallback on EPERM is intentionally not done on Android since this workaround
             // seems to be needed only for specific Linux-based products that aren't based
             // on Android. See https://github.com/rust-random/getrandom/issues/229.
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "runixos"))]
             Some(libc::EPERM) => false, // Blocked by seccomp
             _ => true,
         }
